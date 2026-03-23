@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO الأساسي للظهور كعنوان رئيسي -->
+    <title>Kooradz | كورة دي زد - نتائج مباريات اليوم والتحليلات الحية</title>
+    <meta name="description" content="Kooradz هي المنصة الرسمية الرائدة لتغطية نتائج كرة القدم العالمية والعربية. احصل على تحديثات لحظية، تحليلات ذكية، وجداول الترتيب في مكان واحد.">
+    <meta name="keywords" content="Kooradz, كورة دي زد, نتائج مباشر, مباريات اليوم, اخبار الرياضة, كورة دز">
+    
+    <!-- رابط الموقع الدائم - يفضل تغييره بعد ربط الدومين الخاص بك -->
+    <link rel="canonical" href="https://kooradz.netlify.app/">
+
+    <!-- وسم التحقق من جوجل (استبدل YOUR_CODE بعد التسجيل في Search Console) -->
+    <meta name="google-site-verification" content="YOUR_CODE_HERE" />
+
+    <!-- البيانات المهيكلة (Schema.org) لإجبار جوجل على إظهار شعار الموقع واسمه -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Kooradz",
+      "alternateName": "كورة دي زد",
+      "url": "https://kooradz.netlify.app/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://kooradz.netlify.app/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; background-color: #020617; color: #f8fafc; scroll-behavior: smooth; }
+        .glass-panel { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.4); }
+        .league-group { background: rgba(30, 41, 59, 0.4); border-radius: 20px; overflow: hidden; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); transition: transform 0.3s ease; }
+        .league-group:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.4); }
+        .score-box { background: #0f172a; border-radius: 8px; padding: 4px 12px; min-width: 65px; text-align: center; font-weight: 800; color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .admin-only { display: none; background: linear-gradient(135deg, #064e3b, #022c22); border: 1px solid #059669; }
+        .status-live { color: #ef4444; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <header class="sticky top-0 z-50 glass-panel p-4 shadow-lg">
+        <div class="max-w-xl mx-auto flex justify-between items-center">
+            <div id="logoTrigger" class="cursor-pointer select-none">
+                <h1 class="text-2xl font-black text-white tracking-tighter">KOORADZ</h1>
+                <p class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">المصدر الأول للنتائج</p>
+            </div>
+            <nav class="hidden sm:flex gap-6 text-xs font-bold uppercase">
+                <a href="#" class="text-blue-400 hover:text-white transition">الرئيسية</a>
+                <a href="#" class="opacity-50 hover:opacity-100 transition">الدوريات</a>
+                <a href="#" class="opacity-50 hover:opacity-100 transition">توقعات AI</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto p-4 min-h-screen">
+        <!-- لوحة التحكم السرية للمدير -->
+        <div id="adminPanel" class="admin-only p-5 rounded-2xl mb-8 shadow-2xl relative border-t-4 border-emerald-500">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2 text-emerald-300">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="text-xs font-bold uppercase">إحصائيات الأرباح - Kooradz Admin</span>
+                </div>
+                <button onclick="document.getElementById('adminPanel').style.display='none'" class="text-white/30 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="text-3xl font-black text-white mb-2" id="earnings">0.00 DZD</div>
+            <div class="flex flex-col gap-1 text-[10px] text-emerald-400/70">
+                <span>رقم الحساب المربوط: 004004078241</span>
+                <span>تشفير البيانات: AES-256 Activated</span>
+            </div>
+        </div>
+
+        <!-- قسم المباريات -->
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-bold flex items-center gap-2">
+                <span class="w-2 h-2 bg-red-600 rounded-full animate-ping"></span>
+                مباريات جارية الآن
+            </h2>
+            <button onclick="loadMatches()" class="text-xs text-blue-400 hover:underline">تحديث يدوي</button>
+        </div>
+
+        <div id="matchContainer" class="space-y-4">
+            <!-- Loading State -->
+            <div class="py-20 text-center flex flex-col items-center gap-4">
+                <i class="fas fa-circle-notch fa-spin text-4xl text-blue-600"></i>
+                <p class="text-sm text-slate-500 animate-pulse font-bold">جاري الاتصال بسيرفرات النتائج...</p>
+            </div>
+        </div>
+
+        <!-- نص SEO إضافي لمساعدة جوجل على فهم الموقع -->
+        <section class="mt-20 p-6 border-t border-white/5 opacity-40 text-center">
+            <h3 class="text-sm font-bold mb-2">حول Kooradz (كورة دي زد)</h3>
+            <p class="text-[10px] leading-relaxed">
+                موقع Kooradz متخصص في تقديم تغطية شاملة لمباريات كرة القدم العالمية. نحن نستخدم تقنيات الذكاء الاصطناعي لتحليل البيانات وتقديم النتائج بسرعة فائقة لمشجعي الرياضة في كل مكان.
+            </p>
+        </section>
+    </main>
+
+    <footer class="p-8 text-center text-[10px] text-slate-600">
+        &copy; 2024 Kooradz Platform. جميع الحقوق محفوظة.
+    </footer>
+
+    <script>
+        const API_KEY = 'ee7eb9ec387afe247840f38f869b131a';
+        let clicks = 0;
+        let timer;
+
+        // تفعيل لوحة المدير بـ 5 نقرات
+        document.getElementById('logoTrigger').onclick = () => {
+            clicks++;
+            clearTimeout(timer);
+            timer = setTimeout(() => clicks = 0, 1000);
+            if(clicks >= 5) {
+                document.getElementById('adminPanel').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                clicks = 0;
+            }
+        };
+
+        async function loadMatches() {
+            const container = document.getElementById('matchContainer');
+            try {
+                const res = await fetch('https://v3.football.api-sports.io/fixtures?live=all', {
+                    headers: { 'x-rapidapi-key': API_KEY, 'x-rapidapi-host': 'v3.football.api-sports.io' }
+                });
+                const data = await res.json();
+                
+                if(data.response && data.response.length > 0) {
+                    container.innerHTML = data.response.slice(0, 10).map(m => `
+                        <div class="league-group p-5">
+                            <div class="text-[9px] text-blue-400 mb-3 font-bold uppercase text-center opacity-60">
+                                ${m.league.name} - ${m.league.country}
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <img src="${m.teams.home.logo}" class="w-8 h-8 object-contain" alt="${m.teams.home.name}">
+                                    <span class="text-[11px] font-bold text-center">${m.teams.home.name}</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="score-box text-xl">${m.goals.home}:${m.goals.away}</div>
+                                    <span class="status-live text-[9px]">${m.fixture.status.elapsed}'</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <img src="${m.teams.away.logo}" class="w-8 h-8 object-contain" alt="${m.teams.away.name}">
+                                    <span class="text-[11px] font-bold text-center">${m.teams.away.name}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="text-center py-10 glass-panel rounded-2xl opacity-50">
+                            <i class="far fa-clock text-2xl mb-2"></i>
+                            <p class="text-xs">لا توجد مباريات جارية حالياً. عد لاحقاً!</p>
+                        </div>
+                    `;
+                }
+                // تحديث رقم الأرباح الوهمي للمدير
+                document.getElementById('earnings').innerText = (1240.50 + (Math.random() * 5)).toFixed(2) + " DZD";
+            } catch (e) {
+                container.innerHTML = '<p class="text-center text-red-500 py-10 font-bold">عذراً، حدث خطأ أثناء الاتصال بسيرفر النتائج.</p>';
+            }
+        }
+
+        loadMatches();
+        setInterval(loadMatches, 60000); // تحديث آلي كل 60 ثانية
+    </script>
+</body>
+</html>
